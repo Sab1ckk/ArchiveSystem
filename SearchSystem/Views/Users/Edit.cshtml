@@ -1,0 +1,109 @@
+﻿@model SearchSystem.ViewModels.EditUserViewModel;
+
+@{
+    ViewData["Title"] = "Редактирование пользователя";
+}
+
+<div class="mb-3">
+    <a asp-action="Index" class="text-decoration-none text-muted small d-inline-flex align-items-center gap-1 hover-emerald">
+        <i class="bi bi-arrow-left"></i> Назад к списку пользователей
+    </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-7 col-md-9">
+        <div class="card custom-card">
+            <div class="card-header custom-card-header bg-white p-4 pb-0 border-0">
+                <div class="d-flex align-items-center gap-3 mb-2">
+                    <div class="auth-logo m-0">
+                        <i class="bi bi-pencil-square"></i>
+                    </div>
+                    <div>
+                        <h4 class="auth-title mb-0">Редактирование пользователя</h4>
+                        <p class="auth-subtitle mb-0">Изменение личных данных и прав доступа</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body p-4">
+                <form asp-action="Edit" method="post">
+                    @Html.AntiForgeryToken()
+                    <input asp-for="Id" type="hidden" />
+
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger custom-alert p-2 mb-3" role="alert"></div>
+
+                    <!-- Логин -->
+                    <div class="mb-3">
+                        <label asp-for="Login" class="form-label custom-form-label">Логин</label>
+                        <div class="input-group custom-input-group">
+                            <span class="input-group-text"><i class="bi bi-at"></i></span>
+                            <input asp-for="Login" class="form-control custom-form-control" />
+                        </div>
+                        <span asp-validation-for="Login" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Смена пароля -->
+                    <div class="card bg-light border-0 p-3 mb-3 rounded-3">
+                        <div class="fw-semibold text-dark small mb-2">
+                            <i class="bi bi-shield-lock me-1"></i> Изменение пароля (заполняйте только при смене)
+                        </div>
+                        <div class="row g-2">
+                            <div class="col-md-6">
+                                <input asp-for="NewPassword" type="password" class="form-control custom-form-control" placeholder="Новый пароль" />
+                            </div>
+                            <div class="col-md-6">
+                                <input asp-for="ConfirmNewPassword" type="password" class="form-control custom-form-control" placeholder="Повторите пароль" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ФИО -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label asp-for="LastName" class="form-label custom-form-label">Фамилия</label>
+                            <input asp-for="LastName" class="form-control custom-form-control" />
+                            <span asp-validation-for="LastName" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="FirstName" class="form-label custom-form-label">Имя</label>
+                            <input asp-for="FirstName" class="form-control custom-form-control" />
+                            <span asp-validation-for="FirstName" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="MidlleName" class="form-label custom-form-label">Отчество</label>
+                            <input asp-for="MidlleName" class="form-control custom-form-control" />
+                            <span asp-validation-for="MidlleName" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <!-- Должность и Роль -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-7">
+                            <label asp-for="Position" class="form-label custom-form-label">Должность</label>
+                            <div class="input-group custom-input-group">
+                                <span class="input-group-text"><i class="bi bi-briefcase"></i></span>
+                                <input asp-for="Position" class="form-control custom-form-control" />
+                            </div>
+                            <span asp-validation-for="Position" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-5">
+                            <label asp-for="Role" class="form-label custom-form-label">Роль в системе</label>
+                            <select asp-for="Role" class="form-select custom-form-control">
+                                <option value="User">User (Пользователь)</option>
+                                <option value="Admin">Admin (Администратор)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Кнопки -->
+                    <div class="d-flex align-items-center gap-2 pt-2">
+                        <button type="submit" class="btn btn-emerald-primary flex-grow-1">
+                            <i class="bi bi-check-lg me-1"></i> Сохранить
+                        </button>
+                        <a asp-action="Index" class="btn btn-light-custom">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

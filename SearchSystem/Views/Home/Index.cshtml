@@ -1,0 +1,82 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="py-3 py-lg-4">
+    <div class="row align-items-center g-4 g-lg-5">
+
+        <!-- ЛЕВАЯ ЧАСТЬ: Фотография / Изображение -->
+        <div class="col-lg-6">
+            <div class="home-image-wrapper">
+                <!-- Замените 'src' на путь к вашему изображению, например: ~/images/archive-hero.jpg -->
+                <img src="https://images.unsplash.com/photo-1568667256549-094345857637?q=80&w=1000&auto=format&fit=crop"
+                     alt="Система Хранитель"
+                     class="home-image img-fluid" />
+
+                <div class="home-image-badge d-none d-sm-flex align-items-center gap-2">
+                    <i class="bi bi-shield-check text-emerald fs-5"></i>
+                    <div>
+                        <div class="fw-bold text-dark mb-0 small">Надежный архив</div>
+                        <div class="text-muted" style="font-size: 0.75rem;">Все данные под защитой</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ПРАВАЯ ЧАСТЬ: Описание системы -->
+        <div class="col-lg-6">
+            <div class="ps-lg-3">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill bg-emerald-light text-emerald fw-semibold small mb-3">
+                    <i class="bi bi-box-seam"></i> Корпоративный архив
+                </div>
+
+                <h1 class="display-6 fw-bold text-dark mb-3">
+                    Добро пожаловать в систему <span class="text-emerald">«Хранитель»</span>
+                </h1>
+
+                <p class="text-muted lead fs-6 mb-4">
+                    Современный инструмент для эффективного учета, систематизации и быстрого поиска документов.
+                    Система объединяет физический архив и электронные копии в едином информационном пространстве.
+                </p>
+
+                <!-- Быстрые возможности / Карточки -->
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-6">
+                        <div class="feature-card p-3 rounded-3 border bg-white d-flex align-items-start gap-3 h-100">
+                            <div class="feature-icon flex-shrink-0">
+                                <i class="bi bi-archive"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold text-dark mb-1">Бумажный архив</h6>
+                                <p class="text-muted small mb-0">Точный учет расположения по стеллажам и полкам</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="feature-card p-3 rounded-3 border bg-white d-flex align-items-start gap-3 h-100">
+                            <div class="feature-icon flex-shrink-0">
+                                <i class="bi bi-file-earmark-code"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold text-dark mb-1">Электронный архив</h6>
+                                <p class="text-muted small mb-0">Быстрый доступ к сканам и цифровым документам</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Кнопки быстрого перехода -->
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    <a asp-controller="Documents" asp-action="Paper" class="btn btn-emerald-primary d-inline-flex align-items-center gap-2 px-4 py-2.5">
+                        <i class="bi bi-search"></i> Перейти к документам
+                    </a>
+                    <a asp-controller="Locations" asp-action="Index" class="btn btn-light-custom d-inline-flex align-items-center gap-2 px-3 py-2.5">
+                        <i class="bi bi-geo-alt"></i> Места хранения
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

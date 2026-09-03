@@ -1,0 +1,66 @@
+﻿@model SearchSystem.ViewModels.LoginViewModel;
+
+@{
+    Layout = "_AuthLayout";
+    ViewData["Title"] = "Вход в систему";
+}
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <!-- Шапка карточки входа -->
+        <div class="auth-header text-center">
+            <div class="auth-logo mx-auto mb-3">
+                <i class="bi bi-shield-check"></i>
+            </div>
+            <h4 class="auth-title">Вход в систему</h4>
+            <p class="auth-subtitle">Введите ваши учетные данные для доступа к системе «Хранитель»</p>
+        </div>
+
+        <form asp-action="Login" method="post" class="auth-form">
+            <!-- Отображение ошибок валидации (если есть) -->
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger custom-alert p-2 mb-3" role="alert"></div>
+
+            <!-- Поле: Логин -->
+            <div class="mb-3">
+                <label class="form-label custom-form-label" asp-for="Login">Имя пользователя</label>
+                <div class="input-group custom-input-group">
+                    <span class="input-group-text" id="addon-login">
+                        <i class="bi bi-person"></i>
+                    </span>
+                    <input asp-for="Login" 
+                           type="text" 
+                           class="form-control custom-form-control" 
+                           placeholder="Введите логин" 
+                           aria-label="Имя пользователя" 
+                           aria-describedby="addon-login" 
+                           autocomplete="username" />
+                </div>
+                <span asp-validation-for="Login" class="text-danger small"></span>
+            </div>
+
+            <!-- Поле: Пароль -->
+            <div class="mb-4">
+                <label class="form-label custom-form-label" asp-for="Password">Пароль</label>
+                <div class="input-group custom-input-group">
+                    <span class="input-group-text" id="addon-password">
+                        <i class="bi bi-lock"></i>
+                    </span>
+                    <input asp-for="Password" 
+                           type="password" 
+                           class="form-control custom-form-control" 
+                           placeholder="Введите пароль" 
+                           aria-label="Пароль" 
+                           aria-describedby="addon-password" 
+                           autocomplete="current-password" />
+                </div>
+                <span asp-validation-for="Password" class="text-danger small"></span>
+            </div>
+
+            <!-- Кнопка входа -->
+            <button type="submit" class="btn btn-emerald-primary w-100 d-flex align-items-center justify-content-center gap-2">
+                <span>Войти</span>
+                <i class="bi bi-box-arrow-in-right"></i>
+            </button>
+        </form>
+    </div>
+</div>

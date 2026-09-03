@@ -1,0 +1,133 @@
+﻿@model SearchSystem.ViewModels.Documets.CreateEditDocumentViewModel;
+
+@{
+    bool edit = Model.Id != 0;
+    ViewData["title"] = edit ? "Редактирование документа" : "Добавление документа";
+    string? returnUrl = Context.Request.Query["returnUrl"];
+    if (string.IsNullOrEmpty(returnUrl)) { returnUrl = Url.Action("Paper"); }
+}
+
+<div class="mb-3">
+    <a href="@returnUrl" class="text-decoration-none text-muted small d-inline-flex align-items-center gap-1 hover-emerald">
+        <i class="bi bi-arrow-left"></i> Назад к списку
+    </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-7 col-md-9">
+        <div class="card custom-card">
+            <div class="card-header custom-card-header bg-white p-4 pb-0 border-0">
+                <div class="d-flex align-items-center gap-3 mb-2">
+                    <div class="auth-logo m-0">
+                        <i class="bi @(edit ? "bi-pencil-square" : "bi-file-earmark-plus")"></i>
+                    </div>
+                    <div>
+                        <h4 class="auth-title mb-0">@(edit ? "Редактирование документа" : "Добавление документа")</h4>
+                        <p class="auth-subtitle mb-0">Заполните карточку физического или электронного документа</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body p-4">
+                <form asp-action="@(edit ? "Edit" : "Create")" method="post" enctype="multipart/form-data" asp-route-returnUrl="@returnUrl">
+                    <input asp-for="Id" type="hidden" />
+
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger custom-alert p-2 mb-3" role="alert"></div>
+
+                    <!-- Тип документа (Красивый переключатель) -->
+                    <div class="mb-4">
+                        <label class="form-label custom-form-label d-block">Тип документа</label>
+                        <div class="btn-group w-100" role="group">
+                            <input type="radio" class="btn-check" asp-for="IsDigital" value="false" id="typePaper" autocomplete="off">
+                            <label class="btn btn-outline-custom p-2.5" for="typePaper">
+                                <i class="bi bi-archive me-2"></i>Бумажный
+                            </label>
+
+                            <input type="radio" class="btn-check" asp-for="IsDigital" value="true" id="typeDigital" autocomplete="off">
+                            <label class="btn btn-outline-custom p-2.5" for="typeDigital">
+                                <i class="bi bi-file-earmark-code me-2"></i>Электронный
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Заголовок -->
+                    <div class="mb-3">
+                        <label asp-for="Title" class="form-label custom-form-label">Заголовок</label>
+                        <input asp-for="Title" class="form-control custom-form-control" placeholder="Укажите название документа" />
+                        <span asp-validation-for="Title" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Дата -->
+                    <div class="mb-3">
+                        <label asp-for="DocDate" class="form-label custom-form-label">Дата документа</label>
+                        <input asp-for="DocDate" type="date" class="form-control custom-form-control" />
+                        <span asp-validation-for="DocDate" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Описание -->
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label custom-form-label">Описание</label>
+                        <textarea asp-for="Description" class="form-control custom-form-control" rows="3" placeholder="Краткое содержание или примечания..."></textarea>
+                    </div>
+
+                    <!-- Динамический блок: Бумажный архив -->
+                    <div id="paperBlock" class="mb-3">
+                        <label asp-for="LocationId" class="form-label custom-form-label">Место хранения</label>
+                        <select asp-for="LocationId" asp-items="Model.Locations" class="form-select custom-form-control">
+                            <option value="">Выберите место хранения из списка</option>
+                        </select>
+                    </div>
+
+                    <!-- Динамический блок: Электронный архив -->
+                    <div id="digitalBlock" class="mb-3">
+                        <label asp-for="File" class="form-label custom-form-label">Файл документа</label>
+                        <input asp-for="File" type="file" class="form-control custom-form-control" />
+
+                        @if (!string.IsNullOrWhiteSpace(Model.ExistingFileName))
+                        {
+                            <div class="alert alert-light border mt-2 d-flex align-items-center gap-2 p-2 mb-0 rounded-3">
+                                <i class="bi bi-paperclip text-emerald fs-5"></i>
+                                <span class="small text-muted">Текущий файл: <strong>@Model.ExistingFileName</strong></span>
+                            </div>
+                        }
+                    </div>
+
+                    <!-- Кнопки управления -->
+                    <div class="d-flex align-items-center gap-2 pt-3">
+                        <button type="submit" class="btn btn-emerald-primary flex-grow-1">
+                            <i class="bi bi-check-lg me-1"></i> Сохранить
+                        </button>
+                        <a href="@returnUrl" class="btn btn-light-custom">
+                            Отмена
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const paperBlock = document.getElementById("paperBlock");
+            const digitalBlock = document.getElementById("digitalBlock");
+            const radioButtons = document.querySelectorAll('input[name="IsDigital"]');
+
+            function updateForm() {
+                const selectedRadio = document.querySelector('input[name="IsDigital"]:checked');
+
+                const isDigital = selectedRadio ? selectedRadio.value === "True" || selectedRadio.value === "true" : false;
+
+                paperBlock.style.display = isDigital ? "none" : "block";
+                digitalBlock.style.display = isDigital ? "block" : "none";
+            }
+
+            radioButtons.forEach(radio => radio.addEventListener('change', updateForm));
+
+            updateForm();
+        });
+    </script>
+}

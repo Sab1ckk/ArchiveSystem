@@ -1,0 +1,138 @@
+﻿   
+:root{
+    --primary-emerald: #2d6a4f; /* Главный мягкий зеленый акцент */
+    --primary-emerald-hover: #1b4332; /* Приглушенный темный зеленый для hover */
+    --emerald-light: #e8f5e9; /* Легкий зеленый оттенок для подсветок */
+    --text-dark: #2c3e50; /* Глубокий темный для текста */
+    --text-muted: #6c757d; /* Серый цвет для второстепенных деталей */
+    --border-color: #eef2f5; /* Нежная граница */
+}
+
+/* Главный контейнер навигации */
+.custom-navbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+    padding: 0.75rem 0;
+}
+
+/* Логотип */
+.brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background-color: var(--emerald-light);
+    color: var(--primary-emerald);
+    border-radius: 8px;
+    font-size: 1.2rem;
+}
+
+.brand-text {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--text-dark);
+    letter-spacing: -0.3px;
+}
+
+/* Навигационные ссылки */
+.custom-nav-link {
+    color: var(--text-dark) !important;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.5rem 0.85rem !important;
+    border-radius: 6px;
+    transition: all 0.2s ease-in-out;
+}
+
+    .custom-nav-link:hover {
+        color: var(--primary-emerald) !important;
+        background-color: rgba(45, 106, 79, 0.05);
+    }
+
+    .custom-nav-link.active {
+        color: var(--primary-emerald) !important;
+    }
+
+/* Выпадающие меню (Dropdown) */
+.custom-dropdown-menu {
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 0.5rem;
+    margin-top: 0.5rem !important;
+}
+
+.custom-dropdown-item {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    transition: background 0.15s ease;
+}
+
+    .custom-dropdown-item:hover {
+        background-color: var(--emerald-light);
+        color: var(--primary-emerald);
+    }
+
+/* Блок профиля пользователя */
+.user-profile-badge {
+    background-color: #f8f9fa;
+    border: 1px solid var(--border-color);
+    padding: 0.35rem 0.6rem 0.35rem 0.4rem;
+    border-radius: 30px;
+}
+
+    .user-profile-badge .avatar {
+        width: 28px;
+        height: 28px;
+        background-color: var(--primary-emerald);
+        color: #ffffff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+    }
+
+    .user-profile-badge .user-name {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text-dark);
+    }
+
+/* Кнопка выхода */
+.btn-logout {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 0 0.2rem;
+    font-size: 1.05rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: color 0.2s ease;
+}
+
+    .btn-logout:hover {
+        color: #dc3545; /* Легкий красный акцент при выходе */
+    }
+
+/* Кнопка входа (для неавторизованных) */
+.btn-emerald-outline {
+    color: var(--primary-emerald);
+    border: 1.5px solid var(--primary-emerald);
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 0.4rem 1rem;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+    .btn-emerald-outline:hover {
+        background-color: var(--primary-emerald);
+        color: #ffffff;
+    }
+

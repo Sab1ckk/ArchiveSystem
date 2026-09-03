@@ -1,0 +1,88 @@
+﻿@model SearchSystem.ViewModels.Locations.CreateEditLocationViewModel;
+
+@{
+    bool edit = Model.Id != 0;
+
+    ViewData["Title"] = edit ? "Редактирование места" : "Добавление места";
+}
+
+<div class="mb-3">
+    <a asp-action="Index" class="text-decoration-none text-muted small d-inline-flex align-items-center gap-1 hover-emerald">
+        <i class="bi bi-arrow-left"></i> Назад к списку мест
+    </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+        <div class="card custom-card">
+            <!-- Шапка карточки -->
+            <div class="card-header custom-card-header bg-white p-4 pb-0 border-0">
+                <div class="d-flex align-items-center gap-3 mb-2">
+                    <div class="auth-logo m-0">
+                        <i class="bi @(edit ? "bi-pencil-square" : "bi-geo-alt")"></i>
+                    </div>
+                    <div>
+                        <h4 class="auth-title mb-0">@(edit ? "Редактирование места" : "Добавление места")</h4>
+                        <p class="auth-subtitle mb-0">Укажите параметры расположения в архиве</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Тело формы -->
+            <div class="card-body p-4">
+                <form asp-action="@(edit ? "Edit" : "Create")" method="post">
+                    <input asp-for="Id" type="hidden" />
+
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger custom-alert p-2 mb-3" role="alert"></div>
+
+                    <!-- Стеллаж -->
+                    <div class="mb-3">
+                        <label asp-for="Rack" class="form-label custom-form-label">Стеллаж</label>
+                        <div class="input-group custom-input-group">
+                            <span class="input-group-text"><i class="bi bi-grid-3x3-gap"></i></span>
+                            <input asp-for="Rack" class="form-control custom-form-control" placeholder="Например: Стеллаж A-1" />
+                        </div>
+                        <span asp-validation-for="Rack" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Полка -->
+                    <div class="mb-3">
+                        <label asp-for="Shelf" class="form-label custom-form-label">Полка</label>
+                        <div class="input-group custom-input-group">
+                            <span class="input-group-text"><i class="bi bi-layers"></i></span>
+                            <input asp-for="Shelf" class="form-control custom-form-control" placeholder="Например: Полка 3" />
+                        </div>
+                        <span asp-validation-for="Shelf" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Коробка -->
+                    <div class="mb-4">
+                        <label asp-for="Box" class="form-label custom-form-label">
+                            Коробка <span class="text-muted fw-normal">(необязательно)</span>
+                        </label>
+                        <div class="input-group custom-input-group">
+                            <span class="input-group-text"><i class="bi bi-box-seam"></i></span>
+                            <input asp-for="Box" class="form-control custom-form-control" placeholder="Например: К-102" />
+                        </div>
+                        <span asp-validation-for="Box" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Кнопки управления -->
+                    <div class="d-flex align-items-center gap-2 pt-2">
+                        <button type="submit" class="btn btn-emerald-primary flex-grow-1">
+                            <i class="bi bi-check-lg me-1"></i> Сохранить
+                        </button>
+                        <a asp-action="Index" class="btn btn-light-custom">
+                            Отмена
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

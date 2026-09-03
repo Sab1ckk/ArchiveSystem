@@ -1,0 +1,134 @@
+﻿:root {
+    --primary-emerald: #2d6a4f; /* Главный мягкий зеленый акцент */
+    --primary-emerald-hover: #1b4332; /* Приглушенный темный зеленый для hover */
+    --emerald-light: #e8f5e9; /* Легкий зеленый оттенок для подсветок */
+    --text-dark: #2c3e50; /* Глубокий темный для текста */
+    --text-muted: #6c757d; /* Серый цвет для второстепенных деталей */
+    --border-color: #eef2f5; /* Нежная граница */
+}
+
+/* Общий контейнер, центрирующий карточку */
+.auth-wrapper {
+    min-height: calc(100vh - 180px); /* Выравнивание по центру экрана */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+/* Карточка входа */
+.auth-card {
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    width: 100%;
+    max-width: 420px;
+    padding: 2.5rem 2rem;
+}
+
+/* Иконка-логотип над заголовком */
+.auth-logo {
+    width: 52px;
+    height: 52px;
+    background-color: var(--emerald-light);
+    color: var(--primary-emerald);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+}
+
+.auth-title {
+    font-weight: 700;
+    color: var(--text-dark);
+    letter-spacing: -0.3px;
+    margin-bottom: 0.25rem;
+}
+
+.auth-subtitle {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin-bottom: 1.75rem;
+}
+
+/* Лейблы и поля ввода */
+.custom-form-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.4rem;
+}
+
+.custom-input-group {
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.2s ease;
+}
+
+    .custom-input-group .input-group-text {
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-right: none;
+        color: var(--text-muted);
+        padding-left: 0.85rem;
+        padding-right: 0.85rem;
+        font-size: 1.1rem;
+    }
+
+.custom-form-control {
+    border: 1px solid #dee2e6;
+    border-left: none;
+    font-size: 0.95rem;
+    padding: 0.6rem 0.85rem;
+}
+
+    .custom-form-control:focus {
+        box-shadow: none;
+        border-color: #dee2e6;
+    }
+
+/* Подсветка инпута при фокусе */
+.custom-input-group:focus-within {
+    box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.15);
+}
+
+    .custom-input-group:focus-within .input-group-text,
+    .custom-input-group:focus-within .custom-form-control {
+        border-color: var(--primary-emerald);
+        color: var(--primary-emerald);
+    }
+
+    .custom-input-group:focus-within .custom-form-control {
+        color: var(--text-dark);
+    }
+
+/* Главная зеленая кнопка */
+.btn-emerald-primary {
+    background-color: var(--primary-emerald);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.65rem 1.2rem;
+    border-radius: 8px;
+    border: none;
+    transition: all 0.2s ease-in-out;
+}
+
+    .btn-emerald-primary:hover {
+        background-color: var(--primary-emerald-hover);
+        color: #ffffff;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(45, 106, 79, 0.25);
+    }
+
+    .btn-emerald-primary:active {
+        transform: translateY(0);
+    }
+
+/* Ошибки */
+.custom-alert {
+    font-size: 0.85rem;
+    border-radius: 8px;
+}
